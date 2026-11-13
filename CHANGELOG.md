@@ -4,7 +4,7 @@ GitLab's fork of Docker Machine. Each `## v<version>` section is a release, newe
 
 ## v0.16.2-gitlab.66
 
-- Update Go to 1.27.4, from 1.27.3, and `golang.org/x/net` to v0.62.0, from v0.60.0. Other `golang.org/x` modules change because the update requires them. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/215.
+- Update Go to 1.27.4, from 1.27.3. Update `golang.org/x/net` to v0.62.0, from v0.60.0, and the modules that it requires: `golang.org/x/crypto` to v0.58.0, from v0.57.0, `golang.org/x/sys` to v0.49.0, from v0.48.0, `golang.org/x/term` to v0.47.0, from v0.46.0, `golang.org/x/text` to v0.43.0, from v0.42.0, `golang.org/x/sync` to v0.24.0, from v0.23.0, and `golang.org/x/tools` to v0.51.0, from v0.49.0. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/215.
 
 ## v0.16.2-gitlab.65
 
