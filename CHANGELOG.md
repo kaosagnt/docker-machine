@@ -4,7 +4,7 @@ GitLab's fork of Docker Machine. Each `## v<version>` section is a release, newe
 
 ## v0.16.2-gitlab.67
 
-- Update `go.opentelemetry.io/otel/trace` to v1.47.0, from v1.44.0, with `go.opentelemetry.io/otel` and `go.opentelemetry.io/otel/metric`. Update `golang.org/x/crypto` to v0.59.0, from v0.58.0. Other module versions change because these updates require them.
+- Update `go.opentelemetry.io/otel/trace` to v1.47.0, from v1.44.0, with `go.opentelemetry.io/otel` and `go.opentelemetry.io/otel/metric`. Update `golang.org/x/crypto` to v0.59.0, from v0.58.0. This fixes the known vulnerabilities in these modules in the `docker-machine` binary. Other module versions change because these updates require them. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/216.
 
 ## v0.16.2-gitlab.66
 
