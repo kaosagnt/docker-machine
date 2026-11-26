@@ -2,17 +2,18 @@ package provision
 
 import (
 	"fmt"
+	"net/netip"
 	"net/url"
 	"strconv"
 	"strings"
 
-	"github.com/docker/docker/api/types/container"
-	"github.com/docker/go-connections/nat"
 	"github.com/docker/machine/libmachine/auth"
 	"github.com/docker/machine/libmachine/engine"
 	"github.com/docker/machine/libmachine/log"
 	"github.com/docker/machine/libmachine/mcndockerclient"
 	"github.com/docker/machine/libmachine/swarm"
+	"github.com/moby/moby/api/types/container"
+	"github.com/moby/moby/api/types/network"
 )
 
 func configureSwarm(p Provisioner, swarmOptions swarm.Options, authOptions auth.Options) error {
@@ -49,6 +50,10 @@ func configureSwarm(p Provisioner, swarmOptions swarm.Options, authOptions auth.
 
 	parts = strings.Split(u.Host, ":")
 	port := parts[1]
+	swarmPort, err := network.ParsePort(port + "/tcp")
+	if err != nil {
+		return fmt.Errorf("invalid swarm host port %q: %w", port, err)
+	}
 
 	dockerDir := p.GetDockerOptionsDir()
 	dockerHost := &mcndockerclient.RemoteDocker{
@@ -86,10 +91,10 @@ func configureSwarm(p Provisioner, swarmOptions swarm.Options, authOptions auth.
 				MaximumRetryCount: 0,
 			},
 			Binds: []string{hostBind},
-			PortBindings: nat.PortMap{
-				nat.Port(fmt.Sprintf("%s/tcp", port)): {
+			PortBindings: network.PortMap{
+				swarmPort: {
 					{
-						HostIP:   "0.0.0.0",
+						HostIP:   netip.IPv4Unspecified(),
 						HostPort: port,
 					},
 				},
@@ -99,9 +104,9 @@ func configureSwarm(p Provisioner, swarmOptions swarm.Options, authOptions auth.
 		swarmMasterConfig := &container.Config{
 			Image: swarmOptions.Image,
 			Env:   swarmOptions.Env,
-			ExposedPorts: nat.PortSet{
-				"2375/tcp":                            {},
-				nat.Port(fmt.Sprintf("%s/tcp", port)): {},
+			ExposedPorts: network.PortSet{
+				network.MustParsePort("2375/tcp"): {},
+				swarmPort:                         {},
 			},
 			Cmd: cmdMaster,
 		}
