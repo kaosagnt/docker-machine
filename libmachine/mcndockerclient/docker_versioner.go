@@ -3,6 +3,8 @@ package mcndockerclient
 import (
 	"context"
 	"fmt"
+
+	"github.com/moby/moby/client"
 )
 
 var CurrentDockerVersioner DockerVersioner = &defaultDockerVersioner{}
@@ -18,12 +20,12 @@ func DockerVersion(host DockerHost) (string, error) {
 type defaultDockerVersioner struct{}
 
 func (dv *defaultDockerVersioner) DockerVersion(host DockerHost) (string, error) {
-	client, err := DockerClient(host)
+	dockerClient, err := DockerClient(host)
 	if err != nil {
 		return "", fmt.Errorf("Unable to query docker version: %s", err)
 	}
 
-	version, err := client.ServerVersion(context.Background())
+	version, err := dockerClient.ServerVersion(context.Background(), client.ServerVersionOptions{})
 	if err != nil {
 		return "", fmt.Errorf("Unable to query docker version: %s", err)
 	}
