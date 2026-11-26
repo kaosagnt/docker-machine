@@ -4,7 +4,7 @@ GitLab's fork of Docker Machine. Each `## v<version>` section is a release, newe
 
 ## v0.16.2-gitlab.68
 
-- Change the Docker client to `github.com/moby/moby/client` and `github.com/moby/moby/api`, from `github.com/docker/docker`, which has no releases after v28.5.2. This removes the known vulnerabilities in `github.com/docker/docker` from the `docker-machine` binary. Pulling the swarm image now waits for the pull to finish. Update `golang.org/x/crypto` to v0.58.0, from v0.59.0, so that DSA keys keep working with the SSH client. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/217.
+- Change the Docker client to `github.com/moby/moby/client` and `github.com/moby/moby/api`, from `github.com/docker/docker`, which has no releases after v28.5.2. This removes the known vulnerabilities in `github.com/docker/docker` from the `docker-machine` binary. Pulling the swarm image now waits for the pull to finish. Update `golang.org/x/crypto` to v0.58.1-0.20261009181718-2f1f834330b2, from v0.59.0, so that DSA keys keep working with the SSH client. That version is v0.58.0 plus the upstream commit that moves `x/crypto/openpgp` into its own module, so it also has the fix for GO-2026-5932. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/217.
 
 ## v0.16.2-gitlab.67
 

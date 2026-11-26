@@ -47,10 +47,10 @@ func CreateContainer(dockerHost DockerHost, config *container.Config, hostConfig
 
 	pull, err := docker.ImagePull(ctx, config.Image, client.ImagePullOptions{})
 	if err != nil {
-		return fmt.Errorf("Unable to pull image: %s", err)
+		return fmt.Errorf("Unable to pull image: %w", err)
 	}
 	if err = pull.Wait(ctx); err != nil {
-		return fmt.Errorf("Unable to pull image: %s", err)
+		return fmt.Errorf("Unable to pull image: %w", err)
 	}
 
 	containerCreateResp, err := docker.ContainerCreate(ctx, client.ContainerCreateOptions{

@@ -101,12 +101,17 @@ func configureSwarm(p Provisioner, swarmOptions swarm.Options, authOptions auth.
 			},
 		}
 
+		dockerPort, err := network.ParsePort("2375/tcp")
+		if err != nil {
+			return fmt.Errorf("invalid docker port: %w", err)
+		}
+
 		swarmMasterConfig := &container.Config{
 			Image: swarmOptions.Image,
 			Env:   swarmOptions.Env,
 			ExposedPorts: network.PortSet{
-				network.MustParsePort("2375/tcp"): {},
-				swarmPort:                         {},
+				dockerPort: {},
+				swarmPort:  {},
 			},
 			Cmd: cmdMaster,
 		}
