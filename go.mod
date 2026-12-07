@@ -9,7 +9,7 @@ require (
 	github.com/Azure/go-autorest v7.2.1+incompatible
 	github.com/aws/aws-sdk-go v1.55.8
 	github.com/bugsnag/bugsnag-go v2.6.4+incompatible
-	github.com/cenkalti/backoff v0.0.0-20141124221459-9831e1e25c87
+	github.com/cenkalti/backoff v2.2.1+incompatible
 	github.com/cenkalti/backoff/v4 v4.3.0
 	github.com/codegangsta/cli v1.11.1-0.20151120215642-0302d3914d2a
 	github.com/digitalocean/godo v1.0.1-0.20170317202744-d59ed2fe842b
