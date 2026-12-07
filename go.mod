@@ -8,7 +8,7 @@ require (
 	github.com/Azure/azure-sdk-for-go v5.0.0-beta+incompatible
 	github.com/Azure/go-autorest v7.2.1+incompatible
 	github.com/aws/aws-sdk-go v1.55.8
-	github.com/bugsnag/bugsnag-go v1.0.6-0.20151120182711-02e952891c52
+	github.com/bugsnag/bugsnag-go v2.6.4+incompatible
 	github.com/cenkalti/backoff v0.0.0-20141124221459-9831e1e25c87
 	github.com/cenkalti/backoff/v4 v4.3.0
 	github.com/codegangsta/cli v1.11.1-0.20151120215642-0302d3914d2a
@@ -40,8 +40,10 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/golang-jwt/jwt/v4 v4.5.0 // indirect
+	github.com/kardianos/osext v0.0.0-20190222173326-2bc1f35cddc0 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/moby/docker-image-spec v1.3.1 // indirect
+	github.com/pkg/errors v0.9.1 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0 // indirect
 	go.opentelemetry.io/otel v1.47.0 // indirect
@@ -67,7 +69,6 @@ require (
 	github.com/googleapis/gax-go/v2 v2.22.0 // indirect
 	github.com/jinzhu/copier v0.0.0-20180308034124-7e38e58719c3 // indirect
 	github.com/jmespath/go-jmespath v0.4.0 // indirect
-	github.com/juju/loggo v1.0.0 // indirect
 	github.com/mitchellh/mapstructure v0.0.0-20140721150620-740c764bc614 // indirect
 	github.com/opencontainers/go-digest v1.0.0 // indirect
 	github.com/opencontainers/image-spec v1.1.1
