@@ -12,7 +12,7 @@ require (
 	github.com/cenkalti/backoff v2.2.1+incompatible
 	github.com/cenkalti/backoff/v4 v4.3.0
 	github.com/codegangsta/cli v1.11.1-0.20151120215642-0302d3914d2a
-	github.com/digitalocean/godo v1.249.0
+	github.com/digitalocean/godo v1.254.0
 	github.com/exoscale/egoscale v0.9.23
 	github.com/intel-go/cpuid v0.0.0-20181003105527-1a4a6f06a1c6
 	github.com/moby/moby/api v1.57.0
