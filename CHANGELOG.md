@@ -5,7 +5,7 @@ GitLab's fork of Docker Machine. Each `## v<version>` section is a release, newe
 ## v0.16.2-gitlab.71
 
 - Update `github.com/digitalocean/godo` to v1.254.0, from v1.249.0. Update `github.com/moby/moby/api` to v1.57.1, from v1.57.0. Update `github.com/moby/moby/client` to v0.6.4, from v0.6.3. Update `golang.org/x/sys` to v0.51.0, from v0.50.0. Update `golang.org/x/term` to v0.49.0, from v0.48.0. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/219.
-- Update Go to 1.27.5, from 1.27.4. This fixes the known vulnerabilities in the Go standard library in the `docker-machine` binary. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/TBD.
+- Update Go to 1.27.5, from 1.27.4. This fixes the known vulnerabilities in the Go standard library in the `docker-machine` binary. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/222.
 
 ## v0.16.2-gitlab.70
 
