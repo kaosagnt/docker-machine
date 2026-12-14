@@ -1,0 +1,19 @@
+# Duo Agent Platform configuration for docker-machine.
+# Docs: https://docs.gitlab.com/user/duo_agent_platform/flows/execution/
+
+network_policy:
+  # The MR Risk Labeler reads a Go module bump's two versions from the Go module
+  # proxy and holds them to the checksum database. Without these, a Duo session
+  # here reaches only GitLab's own hosts.
+  #
+  # Every Duo flow in this project gets these hosts, not only the labeler.
+  # Neither Go host is read-only from a session's side: each fetches a module
+  # path it does not know from that path's origin, so a flow whose agent can run
+  # a command can reach any host through them, and send data out that way. What
+  # such a flow could send out is what its session holds: the files of the
+  # repository and the session's own credentials. Weigh that before adding a
+  # host here.
+  include_recommended_allowed: false
+  allowed_domains:
+    - proxy.golang.org
+    - sum.golang.org
