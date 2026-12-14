@@ -2,6 +2,10 @@
 
 GitLab's fork of Docker Machine. Each `## v<version>` section is a release, newest first. Until the newest one is tagged, it collects the changes for the next release: see [Releases](README.md#releases). The releases and their downloads are at https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/releases.
 
+## v0.16.2-gitlab.71
+
+- Update `github.com/digitalocean/godo` to v1.254.0, from v1.249.0. Update `github.com/moby/moby/api` to v1.57.1, from v1.57.0. Update `github.com/moby/moby/client` to v0.6.4, from v0.6.3. Update `golang.org/x/sys` to v0.51.0, from v0.50.0. Update `golang.org/x/term` to v0.49.0, from v0.48.0. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/219.
+
 ## v0.16.2-gitlab.70
 
 - Update `github.com/bugsnag/bugsnag-go` to v2.6.4+incompatible, from v1.0.6-0.20151120182711-02e952891c52. Update `github.com/cenkalti/backoff` to v2.2.1+incompatible, from v0.0.0-20141124221459-9831e1e25c87. Update `github.com/digitalocean/godo` to v1.249.0, from v1.0.1-0.20170317202744-d59ed2fe842b. Other module versions change because these updates require them. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/218.
