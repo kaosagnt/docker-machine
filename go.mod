@@ -15,7 +15,7 @@ require (
 	github.com/digitalocean/godo v1.254.0
 	github.com/exoscale/egoscale v0.9.23
 	github.com/intel-go/cpuid v0.0.0-20181003105527-1a4a6f06a1c6
-	github.com/moby/moby/api v1.57.0
+	github.com/moby/moby/api v1.57.1
 	github.com/moby/moby/client v0.6.3
 	github.com/rackspace/gophercloud v1.0.1-0.20150408191457-ce0f487f6747
 	github.com/skarademir/naturalsort v0.0.0-20150715044055-69a5d87bef62
