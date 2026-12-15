@@ -22,8 +22,8 @@ require (
 	github.com/stretchr/testify v1.12.1
 	github.com/vmware/govcloudair v0.0.2
 	github.com/vmware/govmomi v0.6.2
-	golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2
-	golang.org/x/net v0.62.0
+	golang.org/x/crypto v0.60.0
+	golang.org/x/net v0.64.0
 	golang.org/x/oauth2 v0.38.0
 	golang.org/x/sys v0.51.0
 	google.golang.org/api v0.279.0

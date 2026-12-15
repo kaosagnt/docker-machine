@@ -2,6 +2,10 @@
 
 GitLab's fork of Docker Machine. Each `## v<version>` section is a release, newest first. Until the newest one is tagged, it collects the changes for the next release: see [Releases](README.md#releases). The releases and their downloads are at https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/releases.
 
+## v0.16.2-gitlab.72
+
+- Update `golang.org/x/net` to v0.64.0, from v0.62.0, and `golang.org/x/crypto` to v0.60.0, from v0.58.1-0.20261009181718-2f1f834330b2, which it requires. This fixes the known vulnerabilities in `golang.org/x/net` in the `docker-machine` binary. **Breaking:** `golang.org/x/crypto` v0.60.0 removes DSA keys and the `ssh-dss` host key algorithm, so DSA keys and `ssh-dss` hosts no longer work with the native Go SSH client, used with `--native-ssh` or when no `ssh` binary is in `PATH`. Use an RSA, ECDSA or Ed25519 key instead. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/223.
+
 ## v0.16.2-gitlab.71
 
 - Update `github.com/digitalocean/godo` to v1.254.0, from v1.249.0. Update `github.com/moby/moby/api` to v1.57.1, from v1.57.0. Update `github.com/moby/moby/client` to v0.6.4, from v0.6.3. Update `golang.org/x/sys` to v0.51.0, from v0.50.0. Update `golang.org/x/term` to v0.49.0, from v0.48.0. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/219.
