@@ -2,6 +2,35 @@
 
 GitLab's fork of Docker Machine. Each `## v<version>` section is a release, newest first. Until the newest one is tagged, it collects the changes for the next release: see [Releases](README.md#releases). The releases and their downloads are at https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/releases.
 
+## v0.16.2-gitlab.72
+
+- Update `golang.org/x/net` to v0.64.0, from v0.62.0, and `golang.org/x/crypto` to v0.60.0, from v0.58.1-0.20261009181718-2f1f834330b2, which it requires. This fixes the known vulnerabilities in `golang.org/x/net` in the `docker-machine` binary. **Breaking:** `golang.org/x/crypto` v0.60.0 removes DSA keys and the `ssh-dss` host key algorithm, so DSA keys and `ssh-dss` hosts no longer work with the native Go SSH client, used with `--native-ssh` or when no `ssh` binary is in `PATH`. Use an RSA, ECDSA or Ed25519 key instead. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/223.
+
+## v0.16.2-gitlab.71
+
+- Update `github.com/digitalocean/godo` to v1.254.0, from v1.249.0. Update `github.com/moby/moby/api` to v1.57.1, from v1.57.0. Update `github.com/moby/moby/client` to v0.6.4, from v0.6.3. Update `golang.org/x/sys` to v0.51.0, from v0.50.0. Update `golang.org/x/term` to v0.49.0, from v0.48.0. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/219.
+- Update Go to 1.27.5, from 1.27.4. This fixes the known vulnerabilities in the Go standard library in the `docker-machine` binary. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/222.
+
+## v0.16.2-gitlab.70
+
+- Update `github.com/bugsnag/bugsnag-go` to v2.6.4+incompatible, from v1.0.6-0.20151120182711-02e952891c52. Update `github.com/cenkalti/backoff` to v2.2.1+incompatible, from v0.0.0-20141124221459-9831e1e25c87. Update `github.com/digitalocean/godo` to v1.249.0, from v1.0.1-0.20170317202744-d59ed2fe842b. Other module versions change because these updates require them. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/218.
+
+## v0.16.2-gitlab.69
+
+- Update `github.com/aws/aws-sdk-go` to v1.55.8, from v1.55.7. Update `golang.org/x/oauth2` to v0.38.0, from v0.36.0. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/213.
+
+## v0.16.2-gitlab.68
+
+- Change the Docker client to `github.com/moby/moby/client` and `github.com/moby/moby/api`, from `github.com/docker/docker`, which has no releases after v28.5.2. This removes the known vulnerabilities in `github.com/docker/docker` from the `docker-machine` binary. Pulling the swarm image now waits for the pull to finish. Update `golang.org/x/crypto` to v0.58.1-0.20261009181718-2f1f834330b2, from v0.59.0, so that DSA keys keep working with the SSH client. That version is v0.58.0 plus the upstream commit that moves `x/crypto/openpgp` into its own module, so it also has the fix for GO-2026-5932. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/217.
+
+## v0.16.2-gitlab.67
+
+- Update `go.opentelemetry.io/otel/trace` to v1.47.0, from v1.44.0, with `go.opentelemetry.io/otel` and `go.opentelemetry.io/otel/metric`. Update `golang.org/x/crypto` to v0.59.0, from v0.58.0. This fixes the known vulnerabilities in these modules in the `docker-machine` binary. Other module versions change because these updates require them. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/216.
+
+## v0.16.2-gitlab.66
+
+- Update Go to 1.27.4, from 1.27.3. Update `golang.org/x/net` to v0.62.0, from v0.60.0, and the modules that it requires: `golang.org/x/crypto` to v0.58.0, from v0.57.0, `golang.org/x/sys` to v0.49.0, from v0.48.0, `golang.org/x/term` to v0.47.0, from v0.46.0, `golang.org/x/text` to v0.43.0, from v0.42.0, `golang.org/x/sync` to v0.24.0, from v0.23.0, and `golang.org/x/tools` to v0.51.0, from v0.49.0. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/215.
+
 ## v0.16.2-gitlab.65
 
 - Fix `--amazonec2-request-spot-instance` with an empty `--amazonec2-spot-price=` failing every create with `InvalidParameterValue: The value '' is invalid for parameter MaxPrice`. An empty spot price now sends no maximum price, and AWS charges the current Spot price. A configured price, and the `0.50` default, are sent as before. See https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/merge_requests/201.

@@ -5,11 +5,10 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/docker/docker/api/types/container"
-	"github.com/docker/docker/api/types/image"
-	"github.com/docker/docker/api/types/network"
-	"github.com/docker/docker/client"
 	"github.com/docker/machine/libmachine/cert"
+	"github.com/moby/moby/api/types/container"
+	"github.com/moby/moby/api/types/network"
+	"github.com/moby/moby/client"
 	v1 "github.com/opencontainers/image-spec/specs-go/v1"
 )
 
@@ -30,7 +29,7 @@ func DockerClient(dockerHost DockerHost) (*client.Client, error) {
 		CheckRedirect: client.CheckRedirect,
 	}
 
-	return client.NewClientWithOpts(
+	return client.New(
 		client.WithHTTPClient(httpClient),
 		client.WithHost(url),
 		client.WithAPIVersionNegotiation(),
@@ -44,16 +43,28 @@ func CreateContainer(dockerHost DockerHost, config *container.Config, hostConfig
 		return err
 	}
 
-	if _, err = docker.ImagePull(context.Background(), config.Image, image.PullOptions{}); err != nil {
-		return fmt.Errorf("Unable to pull image: %s", err)
+	ctx := context.Background()
+
+	pull, err := docker.ImagePull(ctx, config.Image, client.ImagePullOptions{})
+	if err != nil {
+		return fmt.Errorf("Unable to pull image: %w", err)
+	}
+	if err = pull.Wait(ctx); err != nil {
+		return fmt.Errorf("Unable to pull image: %w", err)
 	}
 
-	containerCreateResp, err := docker.ContainerCreate(context.Background(), config, hostConfig, &network.NetworkingConfig{}, &v1.Platform{}, name)
+	containerCreateResp, err := docker.ContainerCreate(ctx, client.ContainerCreateOptions{
+		Config:           config,
+		HostConfig:       hostConfig,
+		NetworkingConfig: &network.NetworkingConfig{},
+		Platform:         &v1.Platform{},
+		Name:             name,
+	})
 	if err != nil {
 		return fmt.Errorf("Error while creating container: %s", err)
 	}
 
-	if err = docker.ContainerStart(context.Background(), containerCreateResp.ID, container.StartOptions{}); err != nil {
+	if _, err = docker.ContainerStart(ctx, containerCreateResp.ID, client.ContainerStartOptions{}); err != nil {
 		return fmt.Errorf("Error while starting container: %s", err)
 	}
 
